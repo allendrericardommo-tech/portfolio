@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ricardo Allendre Portfolio</title>
+<meta name="description" content="Ricardo Allendre: renders de arquitectura para vivienda en la Patagonia. Exteriores, interiores, del modelo 3D en SketchUp al render final y amoblado virtual.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ricardo Allendre · Renders de arquitectura">
+<meta property="og:description" content="Renders de exteriores e interiores para viviendas en la Patagonia, desde el modelo 3D en SketchUp.">
+<meta property="og:image" content="https://allendrericardommo-tech.github.io/portfolio/img/og.jpg">
+<meta property="og:url" content="https://allendrericardommo-tech.github.io/portfolio/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="claude:search" content="Portfolio personal de renders de arquitectura para vivienda. Muestra casas en la Patagonia con galerías de renders exteriores e interiores y comparadores antes y después. Se ve como una lámina de arquitectura con rótulo, fondo oscuro y acentos dorados.">
 <style>
 /* VOICE occasion, sobrio: portfolio para clientes y empleadores
@@ -91,11 +99,20 @@ h1,h2,h3{font-family:SSC,"Arial Narrow",sans-serif;font-weight:800;line-height:1
 .side .mini{display:grid;gap:8px;margin-top:18px}
 .side .mini img{aspect-ratio:16/9;object-fit:cover;width:100%;cursor:zoom-in}
 .g.q img{aspect-ratio:4/3}
+@media(max-width:700px){.g.q{grid-template-columns:1fr}.g.q .s3{grid-column:1/-1}.g figcaption{font-size:12px;padding:2px 7px;left:6px;bottom:6px}}
 .row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:16px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600}
 .btn:hover{background:var(--ink);color:var(--bg)}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:light-dark(#fff,#141618)}
 .btn.gold:hover{filter:brightness(1.08)}
+.perfil{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 56px;align-items:start}
+.perfil p{color:var(--soft);max-width:60ch;margin:14px 0 0;font-size:17px}
+.pasos{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink);counter-reset:p}
+.pasos li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--rule);counter-increment:p}
+.pasos li::before{content:counter(p);grid-row:span 2;width:32px;height:32px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:700 16px SSC,sans-serif;color:var(--gold)}
+.pasos strong{font:700 21px SSC,sans-serif}
+.pasos span{color:var(--soft);font-size:15px}
+@media(max-width:860px){.perfil{grid-template-columns:1fr}}
 .contacto{background:var(--steppe);color:#fff}
 .contacto h2{font-size:clamp(40px,6vw,72px)}
 .contacto p{max-width:58ch;font-size:18px;margin:12px 0 22px}
@@ -115,7 +132,7 @@ dialog button{font:600 15px SS,sans-serif;min-width:44px;min-height:44px;border:
 <body>
 <header class="top">
   <b>Ricardo Allendre</b>
-  <nav><a href="#proyectos">Proyectos</a><a href="#antes-despues">Antes y después</a><a href="#contacto">Contacto</a></nav>
+  <nav><a href="#proyectos">Proyectos</a><a href="#antes-despues">Antes y después</a><a href="#perfil">Perfil</a><a href="#contacto">Contacto</a></nav>
 </header>
 
 <section class="hero">
@@ -123,8 +140,8 @@ dialog button{font:600 15px SS,sans-serif;min-width:44px;min-height:44px;border:
   <div class="rotulo">
     <div class="name"><h1>Renders de arquitectura para vivienda</h1><p>Ricardo Allendre · Técnico en Construcciones · Coyhaique, Chile</p></div>
     <div><small>Especialidad</small><strong>Visualización 3D</strong></div>
-    <div><small>Además</small><strong>Dibujo CAD</strong></div>
-    <div><small>Trabajo</small><strong>Remoto o en Aysén</strong></div>
+    <div><small>Software</small><strong>SketchUp · AutoCAD</strong></div>
+    <div><small>Modalidad</small><strong>Remoto o presencial</strong></div>
   </div>
 </section>
 
@@ -133,14 +150,14 @@ dialog button{font:600 15px SS,sans-serif;min-width:44px;min-height:44px;border:
     <div><h3>Exteriores</h3><p>La casa en su terreno real, de día, al atardecer o de noche, con el paisaje del lugar.</p></div>
     <div><h3>Interiores</h3><p>Cada ambiente amoblado y ambientado, con luz y materiales creíbles, para vender antes de construir.</p></div>
     <div><h3>Del 3D al render</h3><p>Tomas sacadas del modelo 3D del proyecto, terminadas sin cambiar muros, ventanas ni medidas.</p></div>
-    <div><h3>Amoblado virtual</h3><p>Fotos de casas terminadas y vacías, amobladas con imágenes de IA para publicaciones de venta.</p></div>
+    <div><h3>Amoblado virtual</h3><p>Fotos de casas terminadas y vacías, amobladas digitalmente para publicaciones de venta.</p></div>
   </div>
 </div></section>
 
 <section class="band" id="proyectos" style="padding-top:0"><div class="wrap">
   <div class="phead">
-    <div><h2>Casa Baguales</h2><p>Mi trabajo más completo: la serie de renders para la venta de una vivienda isotérmica en Coyhaique. Amoblé los ambientes en el modelo 3D, elegí las tomas y las terminé con IA, corrigiendo cada imagen hasta que coincidiera con el proyecto.</p></div>
-    <table class="ficha"><tr><th>Superficie</th><td>262 m², 3 dormitorios, 3 baños, quincho</td></tr><tr><th>Herramientas</th><td>AutoCAD, IngeTrazo 3D, Gemini</td></tr><tr><th>Entregables</th><td>Renders 4K de exteriores e interiores, folleto de venta de 21 páginas, reels</td></tr></table>
+    <div><h2>Casa Baguales</h2><p>Proyecto destacado. Serie completa de renders para la venta de una vivienda isotérmica en Coyhaique: modelo 3D en SketchUp, ambientación de cada recinto, encuadres y postproducción, revisando cada imagen contra los planos.</p></div>
+    <table class="ficha"><tr><th>Superficie</th><td>262 m², 3 dormitorios, 3 baños, quincho</td></tr><tr><th>Herramientas</th><td>SketchUp, AutoCAD, postproducción con IA</td></tr><tr><th>Entregables</th><td>Renders 4K de exteriores e interiores, folleto de venta de 21 páginas y videos para redes</td></tr></table>
   </div>
   <div class="g" data-set="baguales">
     <figure class="big"><img src="img/bg_cocina.jpg" alt="Cocina negra mate con isla blanca en cascada, banquetas negras y lámparas de mimbre, en hora azul" loading="lazy"><figcaption>Cocina con isla</figcaption></figure>
@@ -165,8 +182,8 @@ dialog button{font:600 15px SS,sans-serif;min-width:44px;min-height:44px;border:
 
 <section class="band"><div class="wrap">
   <div class="phead">
-    <div><h2>Casa Los Ñires</h2><p>Serie completa de renders para la venta: luz, texturas y vistas por las ventanas más reales, con la casa y los muebles iguales al proyecto. Entregados en 4K.</p></div>
-    <table class="ficha"><tr><th>Superficie</th><td>189 m², 3 dormitorios, 2 baños</td></tr><tr><th>Herramientas</th><td>Gemini, Real-ESRGAN</td></tr><tr><th>Entregables</th><td>12 renders 4K y hoja de contacto</td></tr></table>
+    <div><h2>Casa Los Ñires</h2><p>Serie de renders para la venta, con iluminación, texturas y vistas exteriores trabajadas para lograr una imagen fotorrealista, fiel al proyecto. Entregados en 4K.</p></div>
+    <table class="ficha"><tr><th>Superficie</th><td>189 m², 3 dormitorios, 2 baños</td></tr><tr><th>Herramientas</th><td>SketchUp, postproducción con IA, escalado a 4K</td></tr><tr><th>Entregables</th><td>12 renders 4K de exteriores e interiores</td></tr></table>
   </div>
   <div class="g" data-set="nires">
     <figure class="big"><img src="img/n_ext.jpg" alt="Fachada de casa de madera y chapa con bosque detrás" loading="lazy"><figcaption>Exterior</figcaption></figure>
@@ -180,8 +197,8 @@ dialog button{font:600 15px SS,sans-serif;min-width:44px;min-height:44px;border:
 
 <section class="band" id="antes-despues" style="background:var(--panel)"><div class="wrap">
   <div class="phead">
-    <div><h2>Del modelo 3D al render</h2><p>Casa Nueva Coyhaique. Mueva la línea para comparar la toma del modelo 3D con el render terminado.</p></div>
-    <table class="ficha"><tr><th>Superficie</th><td>277 m², 3 dormitorios, quincho</td></tr><tr><th>Entregables</th><td>17 renders, corte 3D de la casa, folleto de 23 páginas</td></tr></table>
+    <div><h2>Del modelo 3D al render</h2><p>Casa Nueva Coyhaique. Deslice la línea para comparar la vista del modelo 3D con el render final.</p></div>
+    <table class="ficha"><tr><th>Superficie</th><td>277 m², 3 dormitorios, quincho</td></tr><tr><th>Entregables</th><td>17 renders, vista en corte de la casa, folleto de venta de 23 páginas</td></tr></table>
   </div>
   <div class="cmp">
     <div>
@@ -201,8 +218,8 @@ dialog button{font:600 15px SS,sans-serif;min-width:44px;min-height:44px;border:
 
 <section class="band p3"><div class="wrap">
   <div class="phead">
-    <div><h2>Amoblado virtual</h2><p>Casa Patagona 3, ya construida. A partir de las fotos de la casa vacía, cada ambiente se amobló y ambientó con IA, respetando muros, pisos y ventanas.</p></div>
-    <table class="ficha"><tr><th>Superficie</th><td>295 m², 4 dormitorios</td></tr><tr><th>Herramientas</th><td>Meta AI, Gemini, Real-ESRGAN</td></tr><tr><th>Entregables</th><td>Fotos amobladas, carrusel y reels para redes</td></tr></table>
+    <div><h2>Amoblado virtual</h2><p>Casa Patagona 3, ya construida. Sobre fotografías reales de la casa vacía, cada ambiente se amobló y ambientó digitalmente, respetando muros, pisos y ventanas.</p></div>
+    <table class="ficha"><tr><th>Superficie</th><td>295 m², 4 dormitorios</td></tr><tr><th>Herramientas</th><td>Fotografía, IA generativa, escalado de imagen</td></tr><tr><th>Entregables</th><td>Fotos amobladas, carrusel y videos para redes</td></tr></table>
   </div>
   <div class="g q" data-set="p3">
     <figure class="s3"><img src="img/p3_antes.jpg" alt="Foto real del dormitorio vacío" loading="lazy"><figcaption>Antes: foto real vacía</figcaption></figure>
@@ -212,13 +229,27 @@ dialog button{font:600 15px SS,sans-serif;min-width:44px;min-height:44px;border:
   </div>
 </div></section>
 
+<section class="band" id="perfil" style="background:var(--panel)"><div class="wrap perfil">
+  <div>
+    <h2 style="font-size:clamp(36px,4.4vw,56px)">Perfil</h2>
+    <p>Técnico en Construcciones, con experiencia en dibujo técnico, cómputo de materiales y presupuestos de vivienda. Hoy me dedico a la visualización 3D para una constructora de casas isotérmicas en Coyhaique: modelo cada proyecto en SketchUp a partir de los planos de AutoCAD y produzco los renders, folletos y videos de venta.</p>
+    <p>Conozco cómo se construye lo que dibujo, y eso se nota en el detalle: medidas reales, aberturas en su lugar y materiales que existen.</p>
+  </div>
+  <ol class="pasos">
+    <li><strong>Planos</strong><span>Recibo planos en PDF o CAD, o un modelo 3D existente.</span></li>
+    <li><strong>Modelo en SketchUp</strong><span>Muros, aberturas, terminaciones y mobiliario a escala.</span></li>
+    <li><strong>Encuadres y ambientación</strong><span>Defino las tomas, la luz y el paisaje del lugar.</span></li>
+    <li><strong>Render final</strong><span>Postproducción, revisión contra planos y entrega en 4K.</span></li>
+  </ol>
+</div></section>
+
 <section class="band contacto" id="contacto"><div class="wrap">
-  <h2>Hablemos de su proyecto</h2>
-  <p>Cuénteme qué casa quiere mostrar y con qué material cuenta: planos, fotos o modelo 3D. Le respondo con una propuesta y un plazo.</p>
+  <h2>Contacto</h2>
+  <p>Disponible para sumarme a un equipo o para proyectos freelance. Si tiene una casa por mostrar, cuénteme con qué material cuenta (planos, fotos o modelo 3D) y le respondo con una propuesta y un plazo.</p>
   <div class="row"><a class="btn" href="mailto:allendrericardommo@gmail.com?subject=Consulta%20por%20renders">allendrericardommo@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/ricardo-allendre/" target="_blank" rel="noopener">LinkedIn</a></div>
 </div></section>
 
-<footer>Ricardo Sebastián Allendre · Coyhaique, Chile · Las imágenes son trabajos realizados para proyectos de vivienda en la Región de Aysén.</footer>
+<footer>© 2026 Ricardo Sebastián Allendre · Coyhaique, Chile · Imágenes de proyectos de vivienda en la Región de Aysén, mostradas como muestra de trabajo.</footer>
 
 <dialog id="lb" aria-label="Imagen ampliada">
   <img id="lbImg" alt="">
