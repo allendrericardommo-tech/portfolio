@@ -107,6 +107,10 @@ h1,h2,h3{font-family:SSC,"Arial Narrow",sans-serif;font-weight:800;line-height:1
 .btn.gold:hover{filter:brightness(1.08)}
 .perfil{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 56px;align-items:start}
 .perfil p{color:var(--soft);max-width:60ch;margin:14px 0 0;font-size:17px}
+.who{display:flex;gap:20px;align-items:flex-end;margin-bottom:6px}
+.who img{width:140px;height:175px;object-fit:cover;border:1px solid var(--rule);flex:none}
+.who .nm{margin:8px 0 0;color:var(--ink);font-weight:600;font-size:16px;line-height:1.35}
+@media(max-width:420px){.who img{width:112px;height:140px}}
 .pasos{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink);counter-reset:p}
 .pasos li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--rule);counter-increment:p}
 .pasos li::before{content:counter(p);grid-row:span 2;width:32px;height:32px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:700 16px SSC,sans-serif;color:var(--gold)}
@@ -231,8 +235,8 @@ dialog button{font:600 15px SS,sans-serif;min-width:44px;min-height:44px;border:
 
 <section class="band" id="perfil" style="background:var(--panel)"><div class="wrap perfil">
   <div>
-    <h2 style="font-size:clamp(36px,4.4vw,56px)">Perfil</h2>
-    <p>Técnico en Construcciones, con experiencia en dibujo técnico, cómputo de materiales y presupuestos de vivienda. Hoy me dedico a la visualización 3D para una constructora de casas isotérmicas en Coyhaique: modelo cada proyecto en SketchUp a partir de los planos de AutoCAD y produzco los renders, folletos y videos de venta.</p>
+    <div class="who"><img src="img/ricardo.jpg" alt="Foto de Ricardo Allendre" width="140" height="175" loading="lazy"><div><h2 style="font-size:clamp(36px,4.4vw,56px)">Perfil</h2><p class="nm">Ricardo Sebastián Allendre<br>Técnico en Construcciones</p></div></div>
+    <p>Tengo experiencia en dibujo técnico, cómputo de materiales y presupuestos de vivienda. Hoy me dedico a la visualización 3D para una constructora de casas isotérmicas en Coyhaique: modelo cada proyecto en SketchUp a partir de los planos de AutoCAD y produzco los renders, folletos y videos de venta.</p>
     <p>Conozco cómo se construye lo que dibujo, y eso se nota en el detalle: medidas reales, aberturas en su lugar y materiales que existen.</p>
   </div>
   <ol class="pasos">
