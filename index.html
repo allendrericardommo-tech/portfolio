@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ricardo Allendre Portfolio</title>
+<meta name="claude:search" content="Portfolio personal de renders de arquitectura para vivienda. Muestra casas en la Patagonia con galerías de renders exteriores e interiores y comparadores antes y después. Se ve como una lámina de arquitectura con rótulo, fondo oscuro y acentos dorados.">
+<style>
+/* VOICE occasion, sobrio: portfolio para clientes y empleadores
+   IDEA una lámina de presentación de arquitectura, con su rótulo (cajetín) de plano
+   PICTURE el render de la fachada a todo el ancho, con el rótulo apoyado en la esquina
+   COLOUR fondo carbón / papel, tinta clara / oscura, dorado coirón como acento, verde estepa de apoyo
+   TYPE Sofia Sans Condensed (títulos, como rotulado de plano) + Sofia Sans
+   LAYOUT laptop: foto a todo el ancho y rótulo abajo a la izquierda; teléfono: foto, rótulo, menú */
+@font-face{font-family:SSC;src:url(fonts/sofia-sans-condensed-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:SSC;src:url(fonts/sofia-sans-condensed-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:SS;src:url(fonts/sofia-sans-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:SS;src:url(fonts/sofia-sans-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#f2efe9,#141618);--panel:light-dark(#ffffff,#1d2023);--ink:light-dark(#17191b,#ece8e0);--soft:light-dark(#55585a,#a9a69f);--rule:light-dark(#cfcac0,#34383c);--gold:light-dark(#9a6b12,#d9a53c);--steppe:light-dark(#5d6a45,#9aa77d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 SS,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:SSC,"Arial Narrow",sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top b{font-family:SSC,sans-serif;font-size:20px;letter-spacing:.01em}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+.top nav a{text-decoration:none;color:var(--soft)}
+.top nav a:hover{color:var(--ink)}
+.hero{position:relative}
+.hero>img{width:100%;height:min(82svh,760px);object-fit:cover}
+.rotulo{background:var(--panel);border:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:14px}
+.rotulo>div{padding:10px 14px;border-right:1px solid var(--rule);border-top:1px solid var(--rule)}
+.rotulo>div:nth-child(3n+1){border-left:0}
+.rotulo .name{grid-column:1/-1;border-top:0;border-right:0;padding:18px 18px 14px}
+.rotulo h1{font-size:clamp(38px,4.6vw,58px)}
+.rotulo .name p{margin:6px 0 0;font-size:17px;color:var(--soft)}
+.rotulo small{display:block;color:var(--soft);font-size:13px}
+.rotulo strong{font-weight:600}
+@media(min-width:900px){.rotulo{position:absolute;left:max(5vw,16px);bottom:-48px;width:min(640px,52vw);box-shadow:0 2px 0 var(--ink)}.after-hero{padding-top:110px}}
+@media(max-width:899px){.rotulo{margin:0 16px;transform:translateY(-28px)}.hero>img{height:58svh;object-position:40% 50%}}
+@media(max-width:520px){.rotulo{grid-template-columns:1fr 1fr}.rotulo>div:last-child{grid-column:1/-1}}
+.servicios{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule)}
+.servicios div{padding:18px 18px 20px 0;border-right:1px solid var(--rule);padding-left:18px}
+.servicios div:first-child{padding-left:0}
+.servicios div:last-child{border-right:0}
+.servicios h3{font-size:24px;margin-bottom:6px}
+.servicios p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:860px){.servicios{grid-template-columns:1fr 1fr}.servicios div{padding-left:0;border-right:0;border-bottom:1px solid var(--rule)}}
+@media(max-width:480px){.servicios{grid-template-columns:1fr}}
+.phead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:22px}
+.phead h2{font-size:clamp(40px,5vw,64px)}
+.phead p{margin:10px 0 0;color:var(--soft);max-width:52ch}
+.ficha{border-collapse:collapse;width:100%;font-size:15px}
+.ficha th{text-align:left;font-weight:400;color:var(--soft);padding:7px 14px 7px 0;white-space:nowrap;vertical-align:top;width:1%}
+.ficha td{padding:7px 0;border-top:1px solid var(--rule)}
+.ficha th{border-top:1px solid var(--rule)}
+@media(max-width:760px){.phead{grid-template-columns:1fr}}
+.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.g figure{margin:0;position:relative;overflow:hidden;background:var(--panel);cursor:zoom-in}
+.g img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9;transition:transform .5s}
+.g figure:hover img{transform:scale(1.03)}
+.g figcaption{position:absolute;left:8px;bottom:8px;background:var(--panel);color:var(--ink);font-size:13px;padding:3px 8px}
+.big{grid-column:span 4;grid-row:span 2}
+.big img{aspect-ratio:auto}
+.big.r{grid-column:3/span 4}
+.g{grid-auto-flow:dense}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}
+.s4 img{aspect-ratio:auto;height:100%}
+@media(max-width:700px){.g{grid-template-columns:1fr 1fr}.big,.big.r,.s4{grid-column:1/-1;grid-row:auto}.s2,.s3{grid-column:span 1}.big img,.s4 img{aspect-ratio:16/9}}
+.sep{border:0;border-top:1px solid var(--rule);margin:0}
+.cmp{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.cmp{grid-template-columns:1fr}}
+.ba{position:relative;overflow:hidden;background:var(--panel);user-select:none;touch-action:pan-y}
+.ba img{width:100%;height:auto}
+.ba .after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 0 var(--x,50%))}
+.ba .line{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:var(--x,50%);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;color:#17191b;display:grid;place-items:center;font:700 18px SSC,sans-serif;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba input:focus-visible~.knob{outline:3px solid var(--gold);outline-offset:2px}
+.tag{position:absolute;top:10px;background:#17191bdd;color:#fff;font-size:13px;padding:3px 9px;pointer-events:none}
+.tag.l{left:10px}.tag.r{right:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.tabs button{font:600 15px SS,sans-serif;padding:10px 16px;min-height:44px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.side p{color:var(--soft);margin:12px 0 0}
+.side .mini{display:grid;gap:8px;margin-top:18px}
+.side .mini img{aspect-ratio:16/9;object-fit:cover;width:100%;cursor:zoom-in}
+.g.q img{aspect-ratio:4/3}
+.row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:light-dark(#fff,#141618)}
+.btn.gold:hover{filter:brightness(1.08)}
+.contacto{background:var(--steppe);color:#fff}
+.contacto h2{font-size:clamp(40px,6vw,72px)}
+.contacto p{max-width:58ch;font-size:18px;margin:12px 0 22px}
+.contacto .btn{border-color:#fff;color:#fff}
+.contacto .btn:hover{background:#fff;color:#2a2f22}
+.contacto .row{justify-content:flex-start}
+footer{padding:18px max(5vw,16px);font-size:13px;color:var(--soft);border-top:1px solid var(--rule)}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(8,9,10,.92)}
+dialog img{max-width:96vw;max-height:84vh;width:auto;margin:auto}
+dialog .bar{display:flex;gap:10px;align-items:center;justify-content:space-between;color:#eee;padding:10px 0;font-size:15px}
+dialog button{font:600 15px SS,sans-serif;min-width:44px;min-height:44px;border:1px solid #666;background:#1d2023;color:#fff;cursor:pointer}
+.k{display:flex;gap:8px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.g img{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <b>Ricardo Allendre</b>
+  <nav><a href="#proyectos">Proyectos</a><a href="#antes-despues">Antes y después</a><a href="#contacto">Contacto</a></nav>
+</header>
+
+<section class="hero">
+  <img src="img/hero.jpg" alt="Render exterior de una casa de revestimiento cobrizo y chapa negra al atardecer, con montañas nevadas al fondo" fetchpriority="high">
+  <div class="rotulo">
+    <div class="name"><h1>Renders de arquitectura para vivienda</h1><p>Ricardo Allendre · Técnico en Construcciones · Coyhaique, Chile</p></div>
+    <div><small>Especialidad</small><strong>Visualización 3D</strong></div>
+    <div><small>Además</small><strong>Dibujo CAD</strong></div>
+    <div><small>Trabajo</small><strong>Remoto o en Aysén</strong></div>
+  </div>
+</section>
+
+<section class="band after-hero"><div class="wrap">
+  <div class="servicios">
+    <div><h3>Exteriores</h3><p>La casa en su terreno real, de día, al atardecer o de noche, con el paisaje del lugar.</p></div>
+    <div><h3>Interiores</h3><p>Cada ambiente amoblado y ambientado, con luz y materiales creíbles, para vender antes de construir.</p></div>
+    <div><h3>Del 3D al render</h3><p>Tomas sacadas del modelo 3D del proyecto, terminadas sin cambiar muros, ventanas ni medidas.</p></div>
+    <div><h3>Amoblado virtual</h3><p>Fotos de casas terminadas y vacías, amobladas con imágenes de IA para publicaciones de venta.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="proyectos" style="padding-top:0"><div class="wrap">
+  <div class="phead">
+    <div><h2>Casa Baguales</h2><p>Mi trabajo más completo: la serie de renders para la venta de una vivienda isotérmica en Coyhaique. Amoblé los ambientes en el modelo 3D, elegí las tomas y las terminé con IA, corrigiendo cada imagen hasta que coincidiera con el proyecto.</p></div>
+    <table class="ficha"><tr><th>Superficie</th><td>262 m², 3 dormitorios, 3 baños, quincho</td></tr><tr><th>Herramientas</th><td>AutoCAD, IngeTrazo 3D, Gemini</td></tr><tr><th>Entregables</th><td>Renders 4K de exteriores e interiores, folleto de venta de 21 páginas, reels</td></tr></table>
+  </div>
+  <div class="g" data-set="baguales">
+    <figure class="big"><img src="img/bg_cocina.jpg" alt="Cocina negra mate con isla blanca en cascada, banquetas negras y lámparas de mimbre, en hora azul" loading="lazy"><figcaption>Cocina con isla</figcaption></figure>
+    <figure class="s2"><img src="img/bg_comedor.jpg" alt="Comedor con mesa ovalada de roble para 8" loading="lazy"><figcaption>Comedor</figcaption></figure>
+    <figure class="s2"><img src="img/bg_quincho.jpg" alt="Quincho con mesa de roble y sillas de bouclé" loading="lazy"><figcaption>Quincho</figcaption></figure>
+    <figure class="s2"><img src="img/bg_atardecer.jpg" alt="La casa al atardecer, con montañas detrás" loading="lazy"><figcaption>Llegada al atardecer</figcaption></figure>
+    <figure class="s2"><img src="img/bg_noche.jpg" alt="Estacionamiento techado iluminado de noche" loading="lazy"><figcaption>Llegada de noche</figcaption></figure>
+    <figure class="s2"><img src="img/bg_fachada.jpg" alt="Fachada larga al atardecer en la estepa" loading="lazy"><figcaption>Fachada</figcaption></figure>
+    <figure class="s2"><img src="img/bg_estar.jpg" alt="Estar con sofás blancos y ventanal hacia el bosque" loading="lazy"><figcaption>Estar</figcaption></figure>
+    <figure class="s2"><img src="img/bg_escalera.jpg" alt="Hall con puerta de acceso y escalera flotante con luz" loading="lazy"><figcaption>Escalera y nivel alto</figcaption></figure>
+    <figure class="s2"><img src="img/bg_sala.jpg" alt="Sala de estar del nivel alto con TV" loading="lazy"><figcaption>Sala de estar</figcaption></figure>
+    <figure class="big r"><img src="img/bg_pordentro.jpg" alt="Vista aérea de la casa sin techo con los ambientes amoblados y sus nombres" loading="lazy"><figcaption>La casa por dentro</figcaption></figure>
+    <figure class="s2"><img src="img/bg_dorm.jpg" alt="Dormitorio principal con tocador" loading="lazy"><figcaption>Dormitorio principal</figcaption></figure>
+    <figure class="s2"><img src="img/bg_walkin.jpg" alt="Walk-in closet con espejo de cuerpo entero" loading="lazy"><figcaption>Walk-in closet</figcaption></figure>
+    <figure class="s2"><img src="img/bg_bano.jpg" alt="Baño principal con doble lavamanos y espejo con luz" loading="lazy"><figcaption>Baño principal</figcaption></figure>
+    <figure class="s2"><img src="img/bg_dorm2.jpg" alt="Dormitorio 2 con clóset de roble" loading="lazy"><figcaption>Dormitorio 2</figcaption></figure>
+    <figure class="s2"><img src="img/bg_dorm3.jpg" alt="Dormitorio 3 con ventana grande al paisaje" loading="lazy"><figcaption>Dormitorio 3</figcaption></figure>
+  </div>
+</div></section>
+
+<hr class="sep wrap">
+
+<section class="band"><div class="wrap">
+  <div class="phead">
+    <div><h2>Casa Los Ñires</h2><p>Serie completa de renders para la venta: luz, texturas y vistas por las ventanas más reales, con la casa y los muebles iguales al proyecto. Entregados en 4K.</p></div>
+    <table class="ficha"><tr><th>Superficie</th><td>189 m², 3 dormitorios, 2 baños</td></tr><tr><th>Herramientas</th><td>Gemini, Real-ESRGAN</td></tr><tr><th>Entregables</th><td>12 renders 4K y hoja de contacto</td></tr></table>
+  </div>
+  <div class="g" data-set="nires">
+    <figure class="big"><img src="img/n_ext.jpg" alt="Fachada de casa de madera y chapa con bosque detrás" loading="lazy"><figcaption>Exterior</figcaption></figure>
+    <figure class="s2"><img src="img/n_living.jpg" alt="Living con ventanal hacia el bosque" loading="lazy"><figcaption>Living</figcaption></figure>
+    <figure class="s2"><img src="img/n_comedor.jpg" alt="Comedor con vista a la montaña" loading="lazy"><figcaption>Comedor</figcaption></figure>
+    <figure class="s2"><img src="img/n_cocina.jpg" alt="Cocina con isla de mármol" loading="lazy"><figcaption>Cocina</figcaption></figure>
+    <figure class="s2"><img src="img/n_dorm.jpg" alt="Dormitorio principal" loading="lazy"><figcaption>Dormitorio</figcaption></figure>
+    <figure class="s2"><img src="img/n_bano.jpg" alt="Baño con muro de madera y ducha" loading="lazy"><figcaption>Baño</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="antes-despues" style="background:var(--panel)"><div class="wrap">
+  <div class="phead">
+    <div><h2>Del modelo 3D al render</h2><p>Casa Nueva Coyhaique. Mueva la línea para comparar la toma del modelo 3D con el render terminado.</p></div>
+    <table class="ficha"><tr><th>Superficie</th><td>277 m², 3 dormitorios, quincho</td></tr><tr><th>Entregables</th><td>17 renders, corte 3D de la casa, folleto de 23 páginas</td></tr></table>
+  </div>
+  <div class="cmp">
+    <div>
+      <div class="tabs" id="tabsNC"></div>
+      <div class="ba" id="baNC"><img class="before" alt="Toma del modelo 3D"><img class="after" alt="Render terminado"><span class="tag l">Modelo 3D</span><span class="tag r">Render</span><div class="line"></div><div class="knob">‹ ›</div><input type="range" min="0" max="100" value="50" aria-label="Comparar modelo 3D y render"></div>
+    </div>
+    <div class="side">
+      <h3 style="font-size:28px">Los mismos muros, otra casa</h3>
+      <p>La distribución, las ventanas y los materiales salen del proyecto. El render agrega luz, texturas, muebles y el paisaje del lugar.</p>
+      <div class="mini g" data-set="nc" style="display:grid;grid-template-columns:1fr">
+        <figure style="margin:0"><img src="img/c_aerea.jpg" alt="Vista aérea de la casa entre arbustos" loading="lazy"></figure>
+        <figure style="margin:0"><img src="img/c_sur.jpg" alt="Fachada sur con revestimiento metálico" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band p3"><div class="wrap">
+  <div class="phead">
+    <div><h2>Amoblado virtual</h2><p>Casa Patagona 3, ya construida. A partir de las fotos de la casa vacía, cada ambiente se amobló y ambientó con IA, respetando muros, pisos y ventanas.</p></div>
+    <table class="ficha"><tr><th>Superficie</th><td>295 m², 4 dormitorios</td></tr><tr><th>Herramientas</th><td>Meta AI, Gemini, Real-ESRGAN</td></tr><tr><th>Entregables</th><td>Fotos amobladas, carrusel y reels para redes</td></tr></table>
+  </div>
+  <div class="g q" data-set="p3">
+    <figure class="s3"><img src="img/p3_antes.jpg" alt="Foto real del dormitorio vacío" loading="lazy"><figcaption>Antes: foto real vacía</figcaption></figure>
+    <figure class="s3"><img src="img/p3_dorm.jpg" alt="Dormitorio amoblado con cuadros y luz LED en el muro" loading="lazy"><figcaption>Dormitorio principal amoblado</figcaption></figure>
+    <figure class="s3"><img src="img/p3_comedor.jpg" alt="Comedor con mesa ovalada para 8 frente a los ventanales" loading="lazy"><figcaption>Comedor para 8</figcaption></figure>
+    <figure class="s3"><img src="img/p3_living.jpg" alt="Living con sofá, sillón verde y alfombra" loading="lazy"><figcaption>Living</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band contacto" id="contacto"><div class="wrap">
+  <h2>Hablemos de su proyecto</h2>
+  <p>Cuénteme qué casa quiere mostrar y con qué material cuenta: planos, fotos o modelo 3D. Le respondo con una propuesta y un plazo.</p>
+  <div class="row"><a class="btn" href="mailto:allendrericardommo@gmail.com?subject=Consulta%20por%20renders">allendrericardommo@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/ricardo-allendre/" target="_blank" rel="noopener">LinkedIn</a></div>
+</div></section>
+
+<footer>Ricardo Sebastián Allendre · Coyhaique, Chile · Las imágenes son trabajos realizados para proyectos de vivienda en la Región de Aysén.</footer>
+
+<dialog id="lb" aria-label="Imagen ampliada">
+  <img id="lbImg" alt="">
+  <div class="bar"><span id="lbCap"></span><span class="k"><button id="lbPrev" aria-label="Anterior">‹</button><button id="lbNext" aria-label="Siguiente">›</button><button id="lbClose" aria-label="Cerrar">✕</button></span></div>
+</dialog>
+
+<script>
+{
+const NC=[['nc_ext','Exterior'],['nc_living','Living'],['nc_cocina','Cocina'],['nc_dorm','Dormitorio']];
+function setupBA(boxId,tabsId,list){
+  const box=document.getElementById(boxId),tabs=document.getElementById(tabsId);
+  const b=box.querySelector('.before'),a=box.querySelector('.after'),r=box.querySelector('input');
+  const show=i=>{b.src='img/'+list[i][0]+'_a.jpg';a.src='img/'+list[i][0]+'_b.jpg';tabs.querySelectorAll('button').forEach((t,j)=>t.setAttribute('aria-pressed',j===i))};
+  list.forEach(([,name],i)=>{const t=document.createElement('button');t.type='button';t.textContent=name;t.onclick=()=>show(i);tabs.appendChild(t)});
+  const set=()=>box.style.setProperty('--x',r.value+'%');
+  r.addEventListener('input',set);set();show(0);
+}
+setupBA('baNC','tabsNC',NC);
+
+const lb=document.getElementById('lb'),li=document.getElementById('lbImg'),lc=document.getElementById('lbCap');
+let set=[],idx=0;
+const open=()=>{const im=set[idx];li.src=im.currentSrc||im.src;li.alt=im.alt;const cap=im.closest('figure')?.querySelector('figcaption');lc.textContent=cap?cap.textContent:im.alt};
+document.querySelectorAll('[data-set]').forEach(g=>{const imgs=[...g.querySelectorAll('img')];imgs.forEach((im,i)=>im.addEventListener('click',()=>{set=imgs;idx=i;open();lb.showModal()}))});
+const step=d=>{if(!set.length)return;idx=(idx+d+set.length)%set.length;open()};
+document.getElementById('lbPrev').onclick=()=>step(-1);
+document.getElementById('lbNext').onclick=()=>step(1);
+document.getElementById('lbClose').onclick=()=>lb.close();
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+}
+</script>
+</body>
+</html>
